@@ -1,0 +1,100 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: beige;
+    font-size: 24px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+header {
+    background-color: coral;
+    height: 100px;
+    padding: 16px;
+
+    text-align: center;
+    align-content: center;
+    font-weight: 500;
+    font-size: 22px;
+}
+
+h1 {
+    text-align: center;
+    padding: 16px;
+    margin-top: 16px;
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+.container-checkbox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.container-checkbox label {
+    cursor: pointer;
+}
+
+#reverse {
+    appearance: none;
+    border: 2px solid rgb(207, 177, 133);
+    height: 22px;
+    width: 22px;
+
+    border-radius: 6px;
+
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#reverse:checked {
+    background-color:rgb(207, 177, 133) ;
+}
+
+#reverse:checked::after {
+    content: "✓";
+    color: white;
+    font-size: 18px;
+}
+
+/* Inverser l'ordre sur mobile */
+
+.container-checkbox:has(#reverse:checked) ~ .container-principal {
+    flex-direction: column-reverse;
+}
+
+.container-principal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+
+    padding: 16px;
+    margin-top: 16px;
+}
+
+.container-principal > div {
+    background-color:rgb(207, 177, 133);
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+@media (min-width:600px) {
+
+    .container-principal {
+        flex-direction: row;
+    }
+
+/* Inverser l'ordre sur grand/moyenne taille ecrans */
+    .container-checkbox:has(#reverse:checked)~.container-principal {
+        flex-direction: row-reverse;
+        }
+
+}
